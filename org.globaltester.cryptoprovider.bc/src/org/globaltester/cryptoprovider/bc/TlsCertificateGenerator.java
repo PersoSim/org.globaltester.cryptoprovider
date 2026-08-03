@@ -37,12 +37,11 @@ public class TlsCertificateGenerator {
 	public static Certificate generateTlsCertificate(KeyPair keypair) {
 		Calendar calendar = Calendar.getInstance();
 		Date effective = calendar.getTime();
-		
+
 		calendar.setTime(effective);
 		calendar.set(Calendar.YEAR, calendar.get(Calendar.YEAR)+10);
-		System.out.println(calendar.getTime());
 		Date expiry = calendar.getTime();
-		
+
 		return generateTlsCertificate(keypair, effective, expiry);
 	}
 
